@@ -1,0 +1,30 @@
+from telegram.ext import Updater, CommandHandler
+
+# ==== CONFIGURE YOUR BOT HERE ====
+TOKEN = "YOUR_BOT_TOKEN"       # From BotFather
+CHAT_ID = 123456789             # From @userinfobot
+
+# === Command functions ===
+def start(update, context):
+    update.message.reply_text("✅ Bot is running! Use /buy or /sell to send signals.")
+
+def buy(update, context):
+    context.bot.send_message(chat_id=CHAT_ID, text="🚀 BUY signal!")
+
+def sell(update, context):
+    context.bot.send_message(chat_id=CHAT_ID, text="🔻 SELL signal!")
+
+# === Main function ===
+def main():
+    updater = Updater(token=TOKEN, use_context=True)
+    dp = updater.dispatcher
+
+    dp.add_handler(CommandHandler("start", start))
+    dp.add_handler(CommandHandler("buy", buy))
+    dp.add_handler(CommandHandler("sell", sell))
+
+    updater.start_polling()
+    updater.idle()
+
+if __name__ == '__main__':
+    main()
